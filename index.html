@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin="" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.13.2/dist/axios.min.js"></script>
+    <title>地圖工具</title>
+</head>
+<body>
+    
+    <div class="outside-box c1">
+        <header class="map-header-box map-title">
+            <ul class="info-nav">
+                <li><a href="#">ABOUT</a></li>
+                <li><a href="#">HELP</a></li>
+                <li><a href="#">SOURCE</a></li>
+            </ul>
+        </header>
+        <main>
+            <div class="map-main">
+                <!-- <div class="map-main-title title-style">
+                    <h1>簡單租屋地圖</h1>
+                </div> -->
+                <div class="simple map-option-area">
+                    <div class="ckbx-zone">
+                        <input type="checkbox" class="filter font-content" value="man" checked>限男
+                        <input type="checkbox" class="filter font-content" value="female" checked>限女
+                        <input type="checkbox" class="filter font-content" value="no-pet" checked>不可養寵物<br>
+                        <input type="checkbox" class="filter font-content" value="fridge" checked>冰箱
+                        <input type="checkbox" class="filter font-content" value="washer" checked>洗衣機
+                        <input type="checkbox" class="filter font-content" value="tv" checked>電視
+                        <input type="checkbox" class="filter font-content" value="air-con" checked>冷氣
+                        <input type="checkbox" class="filter font-content" value="heater" checked>熱水器
+                        <input type="checkbox" class="filter font-content" value="bed" checked>床
+                        <input type="checkbox" class="filter font-content" value="closet" checked>衣櫃
+                        <input type="checkbox" class="filter font-content" value="cable-network" checked>第四台
+                        <input type="checkbox" class="filter font-content" value="internet" checked>網路
+                        <input type="checkbox" class="filter font-content" value="gas" checked>天然瓦斯
+                        <input type="checkbox" class="filter font-content" value="sofa" checked>沙發
+                        <input type="checkbox" class="filter font-content" value="table-chair" checked>桌椅
+                        <input type="checkbox" class="filter font-content" value="balcony" checked>陽台
+                        <input type="checkbox" class="filter font-content" value="elev" checked>電梯
+                        <input type="checkbox" class="filter font-content" value="parking" checked>車格<br>
+                    </div>
+                    <div class=" toggle-box map-title">
+                        ALL
+                        <label class="toggle">
+                            <input type="checkbox" class="filter-toggle" checked><span class="slider" ></span>
+                        </label>
+                        SOME
+                        <input type="button" class="reset-btn font-content" value="重置">
+                        <input type="button" class="clear-btn font-content" value="清空">
+                        <img src="./dashboard.png" class='todashboard' height=25px>
+                    </div>
+                </div>
+                <div class='dashboard map-option-area'>
+                    <!-- <h6>dashborad</h6> -->
+                    
+                    <input type="checkbox" class="filter font-content" value="no-pet">可養寵物
+                    <input type="checkbox" class="filter font-content" value="fridge">冰箱
+                    <input type="checkbox" class="filter font-content" value="washer">洗衣機
+                    <input type="checkbox" class="filter font-content" value="tv">電視
+                    <input type="checkbox" class="filter font-content" value="air-con">冷氣
+                    <input type="checkbox" class="filter font-content" value="heater">熱水器
+                    <input type="checkbox" class="filter font-content" value="bed">床
+                    <input type="checkbox" class="filter font-content" value="closet">衣櫃
+                    <input type="checkbox" class="filter font-content" value="cable-network">第四台
+                    <input type="checkbox" class="filter font-content" value="internet">網路
+                    <input type="checkbox" class="filter font-content" value="gas">天然瓦斯
+                    <input type="checkbox" class="filter font-content" value="sofa">沙發
+                    <input type="checkbox" class="filter font-content" value="table-chair">桌椅
+                    <input type="checkbox" class="filter font-content" value="balcony">陽台
+                    <input type="checkbox" class="filter font-content" value="elev">電梯
+                    <input type="checkbox" class="filter font-content" value="parking">車格
+                    <input type="checkbox" class="filter font-content" value="可報稅">可報稅
+                    <input type="checkbox" class="filter font-content" value="可開伙">可開伙
+                    <input type="checkbox" class="filter font-content" value="可短租">可短租
+                    <input type="checkbox" class="filter font-content" value="可入籍">可入籍
+                    <input type="checkbox" class="filter font-content" value="近商圈">近商圈
+                    <input type="checkbox" class="filter font-content" value="近捷運">近捷運
+                    <input type="checkbox" class="filter font-content" value="新上架">新上架
+                    <input type="checkbox" class="filter font-content" value="押一付一">押一付一
+                    <input type="checkbox" class="filter font-content" value="租金補貼">租金補貼
+                    <input type="checkbox" class="filter font-content" value="高齡友善">高齡友善
+                    <input type="checkbox" class="filter font-content" value="社會住宅">社會住宅
+                    <input type="checkbox" class="filter font-content" value="屋主直租">屋主直租
+                    <input type="checkbox" class="filter font-content" value="免管理費">免管理費
+                    <input type="checkbox" class="filter font-content" value="拎包入住">拎包入住
+                    <input type="checkbox" class="filter font-content" value="隨時可遷入">隨時入住
+                    <select id='metro-list' class="metro-list">
+                        <option value="Xinyi">信義區 Xinyi District</option>
+                        <option value="Da'an">大安區 Da'an District</option>
+                        <option value="Zhongshan">中山區 Zhongshan District</option>
+                        <option value="Zhongzheng">中正區 Zhongzheng District</option>
+                        <option value="Songshan">松山區 Songshan District</option>
+                        <option value="Neihu">內湖區 Neihu District</option>
+                        <option value="Nangang">南港區 Nangang District</option>
+                        <option value="Shilin">士林區 Shilin District</option>
+                        <option value="Beitou">北投區 Beitou District</option>
+                        <option value="Wenshan">文山區 Wenshan District</option>
+                        <option value="Datong">大同區 Datong District</option>
+                        <option value="Wanhua">萬華區 Wanhua District</option>
+                    </select>
+                    <input type="button" class="clear-btn-dash font-content" value="清空">
+                    <img src="./dashboard.png" class='todashboard' height=25px>
+                </div>
+                <div class="map-main-area">
+                    <div id="map"></div>
+                </div>
+            </div>
+        </main>
+        
+    </div>
+    <div class="outside-box c1">
+        <footer class="map-title map-footer-box">
+            <div class="footer-item">THIS IS A PROJECT DEMO</div>
+        </footer>
+    
+    <script type='module' src="main.js"></script>
+    <script src="analytic_model.js"></script>
+</body>
+</html>

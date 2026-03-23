@@ -1,0 +1,411 @@
+body {
+    background-color:  #B2C8C890;
+    margin: 0;
+}
+
+.outside-box {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    padding:5px;
+    padding-bottom: 0;
+    
+}
+.c1 {
+    background-color: #F0F8FF80;
+} 
+.map-header-box {
+    font-size: 15px;
+    width:100%;
+    height:12px;
+    display: flex;
+    align-items: center;
+    list-style: none outside;
+    margin-bottom: 20px;
+    justify-items: start;
+}
+.map-title {
+    font-family: "Ubuntu", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    
+}
+.title-style {
+
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+h1 {
+    margin-bottom: 10px;
+}
+
+.info-nav {
+    /* max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto; */
+    padding-left: 5px;
+    
+}
+.info-nav li{
+    display: inline-block;
+    margin-left: 10px;
+    
+}
+.info-nav li a{
+    text-decoration:none;
+    color: black;
+}
+
+.map-main {
+    align-content: center;
+    
+}
+
+#map { 
+    height: 79.6vh;
+    max-width: 1000px;
+    border-radius: 10px;
+}
+.map-option-area {
+    max-width: 1000px;
+    min-height: 80px; 
+    background-color: #70809015;
+    backdrop-filter: blur(8px); /* 增加現代科技感的毛玻璃效果 */
+    border-radius: 20px; 
+    padding: 0.5em 4.2em;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* 極細微邊框增加層次 */
+    
+
+    
+    /* 科技感字體與平滑動畫 */
+    font-family: 'Segoe UI', 'PingFang TC', sans-serif;
+    font-size: 14px;
+    color: #4a5568;
+    transition: all 0.3s ease;
+}
+
+.dashboard {
+    bottom:0;
+    height:175px;
+    z-index: 1;
+}
+
+/* --- 共同區域基礎優化 --- */
+.map-option-area {
+    position: relative; /* 為了讓右下角圖片定位 */
+    padding: 20px 30px 50px 30px; /* 增加底部空間給結果顯示與圖標 */
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: inset 0 0 20px rgba(90, 103, 216, 0.05); /* 內發光科技感 */
+}
+
+/* 右下角切換圖標定位 */
+.todashboard {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    z-index: 10;
+}
+
+.todashboard:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 5px rgba(90, 103, 216, 0.5));
+}
+
+/* --- 儀表板區域 (Dashboard) 排版優化 --- */
+
+.dashboard.map-option-area {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* 第一列：Select 單獨一行 */
+.metro-list {
+    appearance: none;
+    width: 250px;
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(90, 103, 216, 0.3);
+    background-color: rgba(255, 255, 255, 0.8);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+/* 第二列：Checkbox 集中區域 (利用原有屬性模擬區域) */
+.dashboard .filter {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background-color: rgba(112, 128, 144, 0.15);
+    border-radius: 4px;
+    margin: 0 6px 0 12px; 
+    cursor: pointer;
+    vertical-align: middle;
+    transition: all 0.2s ease;
+}
+
+.dashboard .filter:checked {
+    background-color: #5a67d8;
+    box-shadow: 0 0 8px rgba(90, 103, 216, 0.4);
+}
+
+.dashboard .filter:first-of-type {
+    margin-left: 0; /* 第一個 checkbox 不要有左邊距 */
+}
+
+/* 第三列：清空按鈕單獨一行 */
+.clear-btn-dash {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    appearance: none;
+    border: 1px solid #5a67d840;
+    padding: 6px 25px;
+    border-radius: 50px;
+    background-color: #5a67d815;
+    color: #5a67d8;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clear-btn-dash:hover {
+    background-color: #5a67d8;
+    color: white;
+}
+
+/* 第四列開始：模型結果顯示區間 */
+.model-1-result {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    border-left: 3px solid #5a67d8; 
+    padding-left: 12px;
+}
+
+.model-2-result {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    border-left: 3px solid #5a67d8; 
+    padding-left: 12px;
+}
+
+.model-1-result {
+    color: #2d3748;
+    font-weight: 700;
+}
+
+.model-2-result {
+    color: #4a5568;
+    margin-bottom: 10px;
+}
+
+
+.simple.map-option-area .ckbx-zone {
+    margin-bottom: 10px;
+}
+
+.simple.map-option-area .toggle-box {
+    border-top: 1px solid rgba(112, 128, 144, 0.1);
+    padding-top: 15px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.ckbx-zone {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px; 
+}
+
+
+.ckbx-zone br {
+    display: none;
+}
+
+.ckbx-zone .filter {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 14px;
+    background-color: rgba(112, 128, 144, 0.2);
+    border-radius: 5px; 
+    margin: 0 4px 0 0;
+    cursor: pointer;
+    position: relative;
+    vertical-align: middle;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ckbx-zone .filter:checked {
+    background-color: #5a67d8;
+    box-shadow: 0 0 10px rgba(90, 103, 216, 0.5);
+}
+
+.ckbx-zone .filter:checked::after {
+    content: "✓";
+    position: absolute;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    left: 4px;
+    top: -2px;
+}
+
+
+.reset-btn, .clear-btn {
+    appearance: none;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 50px; 
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-left: 10px;
+}
+
+.reset-btn {
+    background-color: rgba(74, 85, 104, 0.1);
+    color: #4a5568;
+}
+
+.reset-btn:hover {
+    background-color: rgba(74, 85, 104, 0.2);
+    transform: translateY(-1px);
+}
+
+.clear-btn {
+    background-color: #5a67d820;
+    color: #5a67d8;
+    border: 1px solid #5a67d840;
+}
+
+.clear-btn:hover {
+    background-color: #5a67d8;
+    color: white;
+    box-shadow: 0 4px 12px rgba(90, 103, 216, 0.3);
+}
+
+
+.ckbx-zone label, 
+.ckbx-zone {
+    user-select: none; 
+}
+
+.toggle-box {
+    margin-left: 10px;
+    /* display: flex; */
+    align-items: center;
+}
+
+.toggle {
+    position: relative;
+    display: inline-block;
+    width:46px;
+    height: 24px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+
+.toggle input{
+    opacity: 0;
+    width:0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top:0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 12px;
+    background-color: #5A67D830;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+.slider::before{
+    position: absolute;
+    content: '';
+    height: 20px;
+    width: 20px;
+    border-radius: 15px;
+    left:2px;
+    top:2px;
+    bottom: 2px;
+    background-color: #F0FFF4;
+    -webkit-transition: .4s;
+    transition: .4s;
+
+}
+input:checked + .slider::before{
+    -webkit-transform: translateX(22px);
+    -ms-transform: translateX(22px);
+    transform: translateX(22px);
+}
+
+.map-main-title {
+    font-family: "Noto Sans TC", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 800;
+    font-style: normal;
+}
+
+.map-footer-box {
+    display: flex;
+    justify-content: flex-end;
+    align-content: end;
+
+}
+
+.footer-item {
+    font-size: 12px;
+}
+
+.msg {
+    list-style: none outside;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.font-content {
+    font-family: "Noto Sans TC", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 800;
+    font-style: normal;
+}
+
+
+
+.house-color {
+    color: #FF8C00
+}
+
+
+.msg-item {
+    list-style: none outside;
+    padding-left: 0;
+}
+
